@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sivasangari S — Portfolio</title>
+  <meta name="description" content="Portfolio of Sivasangari S — B.Tech (CSBS) student. Skills, education, certifications, and contact details." />
+  <style>
+    /* ====== CSS Variables ====== */
+    :root{
+      --bg: #0b0c10;
+      --panel: #111218;
+      --soft: #1b1d29;
+      --text: #e8eaf2;
+      --muted: #b4b8c7;
+      --brand: #7c5cff;
+      --brand-2:#22c55e;
+      --ring: 0 0 0 3px color-mix(in oklab, var(--brand) 35%, transparent);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f6f7fb;
+        --panel: #ffffff;
+        --soft: #f0f2f9;
+        --text: #0f1221;
+        --muted: #4b5563;
+        --brand: #6b4dff;
+        --brand-2:#16a34a;
+        --shadow: 0 10px 25px rgba(16, 24, 40, .08);
+      }
+    }
+
+    /* ====== Global Reset ====== */
+    ,::before,*::after{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1000px 600px at 10% -10%, color-mix(in oklab, var(--brand) 15%, transparent), transparent),
+               radial-gradient(800px 500px at 110% 10%, color-mix(in oklab, var(--brand-2) 18%, transparent), transparent),
+               var(--bg);
+    }
+
+    a{ color: var(--brand); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .container{ max-width: 1050px; margin: 0 auto; padding: 24px; }
+
+    /* ====== Header / Hero ====== */
+    header{
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    }
+    .nav{ display:flex; align-items:center; gap:16px; justify-content:space-between; padding: 10px 24px; }
+    .brand{ display:flex; align-items:center; gap:14px; }
+
+    .avatar{ width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-weight:700; letter-spacing:.5px; color:var(--text);
+      background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 70%, var(--soft)));
+      box-shadow: var(--shadow);
+    }
+    .title h1{ font-size: clamp(20px, 4vw, 28px); margin:0; }
+    .title p{ margin:0; color: var(--muted); font-size: 14px; }
+
+    .nav-cta{ display:flex; gap:10px; }
+    .btn{ appearance:none; border:1px solid color-mix(in oklab, var(--text) 15%, transparent); background:var(--panel); color:var(--text);
+      padding:10px 14px; border-radius: 999px; cursor:pointer; box-shadow: var(--shadow); transition: transform .08s ease, border-color .2s ease; }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{ background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 30%, var(--panel))); border-color: transparent; }
+
+    /* ====== Layout ====== */
+    .grid{
+      display:grid; grid-template-columns: 280px 1fr; gap: 24px; margin-top: 24px;
+    }
+    @media (max-width: 860px){ .grid{ grid-template-columns: 1fr; } }
+
+    aside, section{ background: var(--panel); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    aside{ padding: 20px; position: relative; }
+
+    /* ====== Sidebar (Contact & Quick Facts) ====== */
+    .sidebar-card + .sidebar-card{ margin-top: 16px; }
+    .sidebar-card h3{ margin: 0 0 10px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .contact-list{ list-style: none; margin:0; padding:0; display:grid; gap: 10px; }
+    .contact-list a{ word-break: break-all; }
+
+    .badge{ display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius: 999px; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); background: var(--soft); font-size: 13px; }
+
+    .badges{ display:flex; flex-wrap:wrap; gap:8px; }
+
+    /* ====== Main Content ====== */
+    section{ padding: 20px; }
+    section + section{ margin-top: 16px; }
+
+    .section-head{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom: 8px; }
+    .section-head h2{ margin:0; font-size: clamp(18px, 3.4vw, 22px); }
+
+    .card{ background: var(--soft); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: 14px; padding: 16px; }
+
+    .summary{ font-size: 15.5px; color: var(--text); }
+
+    /* ====== Education ====== */
+    .edu{ display:grid; gap: 12px; }
+    .edu-item{ display:grid; gap:6px; padding: 12px; background: var(--panel); border:1px dashed color-mix(in oklab, var(--text) 14%, transparent); border-radius: 12px; }
+    .edu-item h3{ margin:0; font-size: 16px; }
+    .edu-item p{ margin:0; color: var(--muted); font-size: 14px; }
+    .edu-meta{ display:flex; gap:10px; flex-wrap:wrap; color: var(--muted); font-size: 13px; }
+
+    /* ====== Skills ====== */
+    .skills{ display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .skill{ display:flex; align-items:center; gap:10px; padding: 10px 12px; border-radius: 12px; background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 12%, transparent); }
+
+    /* ====== Certifications ====== */
+    .certs{ display:grid; gap:10px; }
+    .cert{ padding: 12px; border-radius: 12px; background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 12%, transparent); }
+
+    /* ====== Footer ====== */
+    footer{ text-align:center; color: var(--muted); padding: 28px 0 40px; }
+
+    /* ====== Print ====== */
+    @media print{
+      header{ position: static; backdrop-filter:none; background: transparent; border:0; }
+      .btn, .nav-cta{ display:none !important; }
+      body{ background:#fff; }
+      aside, section{ break-inside: avoid; box-shadow:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== Top Bar / Header ====== -->
+  <header aria-label="Site header">
+    <div class="nav container">
+      <div class="brand" aria-label="Brand">
+        <div class="avatar" aria-hidden="true">SS</div>
+        <div class="title">
+          <h1>Sivasangari S</h1>
+          <p>B.Tech – Computer Science & Business Systems Student</p>
+        </div>
+      </div>
+      <div class="nav-cta">
+        <button class="btn" onclick="window.print()" title="Save or print as PDF">Save as PDF</button>
+        <a class="btn primary" href="#contact" title="Scroll to contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- ====== Sidebar ====== -->
+      <aside id="contact" aria-label="Contact and quick facts">
+        <div class="sidebar-card">
+          <h3>Contact</h3>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> <a href="mailto:sakthisiva2225@gmail.com">sakthisiva2225@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+919629051359">+91 9629051359</a></li>
+            <li><strong>Location:</strong> India</li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sivasangari-sakthivel-411172346?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">View Profile</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Mother Tongue</h3>
+          <span class="badge">Tamil</span>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Languages Known</h3>
+          <div class="badges" role="list" aria-label="Languages">
+            <span class="badge" role="listitem">English</span>
+            <span class="badge" role="listitem">Tamil</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ====== Main Column ====== -->
+      <div>
+        <!-- Summary -->
+        <section aria-labelledby="summary-title">
+          <div class="section-head">
+            <h2 id="summary-title">Summary</h2>
+          </div>
+          <div class="card summary">
+            Dynamic and motivated student with a keen interest in learning and applying new skills. Eager to leverage my academic background and enthusiasm for collaboration to contribute positively in a professional setting. Seeking entry-level opportunities that offer growth and development while allowing me to apply my creativity and problem-solving abilities.
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section aria-labelledby="education-title">
+          <div class="section-head">
+            <h2 id="education-title">Education</h2>
+          </div>
+
+          <div class="edu">
+            <article class="edu-item" aria-label="B.Tech CSBS">
+              <h3>B.Tech in Computer Science and Business Systems</h3>
+              <p>K Ramakrishnan College of Engineering, Tiruchirapalli</p>
+              <div class="edu-meta">
+                <span>Aug 21, 2023 – Present</span>
+              </div>
+            </article>
+
+            <article class="edu-item" aria-label="A.K.T CBSE School">
+              <h3>A.K.T CBSE School</h3>
+              <p>HSC: <strong>78%</strong> &nbsp;•&nbsp; SSLC: <strong>92%</strong></p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Skills & Abilities -->
+        <section aria-labelledby="skills-title">
+          <div class="section-head">
+            <h2 id="skills-title">Skills & Abilities</h2>
+          </div>
+          <div class="skills" role="list">
+            <div class="skill" role="listitem">⏱ <span>Time Management</span></div>
+            <div class="skill" role="listitem">🧠 <span>Critical Thinking</span></div>
+            <div class="skill" role="listitem">🤝 <span>Teamwork</span></div>
+            <div class="skill" role="listitem">🧭 <span>Adaptability</span></div>
+          </div>
+        </section>
+
+        <!-- Certifications -->
+        <section aria-labelledby="certs-title">
+          <div class="section-head">
+            <h2 id="certs-title">Certifications</h2>
+          </div>
+          <div class="certs" role="list">
+            <div class="cert" role="listitem">GUVI Certificate</div>
+            <div class="cert" role="listitem">NPTEL Certificate in Marketing Management</div>
+          </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section aria-labelledby="cta-title">
+          <div class="section-head">
+            <h2 id="cta-title">Let’s Connect</h2>
+          </div>
+          <div class="card">
+            <p>
+              I’m open to internships and entry-level opportunities where I can learn, contribute, and grow. Feel free to reach out via email, phone, or LinkedIn—let’s build something great together!
+            </p>
+            <div class="nav-cta">
+              <a class="btn primary" href="mailto:sakthisiva2225@gmail.com">Email Me</a>
+              <a class="btn" href="tel:+919629051359">Call Me</a>
+              <a class="btn" href="https://www.linkedin.com/in/sivasangari-sakthivel-411172346?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">LinkedIn</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Sivasangari S. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
